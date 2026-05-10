@@ -58,12 +58,13 @@
             align-items: flex-start;
             flex-wrap: nowrap;
             width: 100%;
-            max-width: none;
-            margin: 0;
+            max-width: 1900px;
+            margin: 0 auto;
           }
           .panel { display: flex; flex-direction: column; align-items: center; }
           .panel.facsimile, .panel.recon { flex: 0 0 auto; }
-          .panel.xml-panel { flex: 1 1 auto; min-width: 360px; max-width: 100%; }
+          /* XMLパネルは残り幅を使うが、上限を設けて間延びを防ぐ */
+          .panel.xml-panel { flex: 1 1 640px; min-width: 420px; max-width: 960px; }
           .panel-label {
             color: #efe3c7;
             font-size: .82rem;
