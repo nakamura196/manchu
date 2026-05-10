@@ -92,16 +92,28 @@
             background: #1e1e1e;
             border: 4px double var(--frame);
             box-shadow: 0 4px 14px rgba(0,0,0,.55);
-            padding: 4px;
+            padding: 0;
             width: 480px;
             height: 720px;
+            overflow: auto;
           }
-          .xml-frame iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            background: #fdfaf3;
+          .xml-frame pre {
+            margin: 0;
+            padding: .8rem 1rem;
+            font-family: "SF Mono", "Menlo", "Consolas", monospace;
+            font-size: .72rem;
+            line-height: 1.45;
+            color: #d4d4d4;
+            background: #1e1e1e;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            tab-size: 2;
           }
+          .xml-frame .xml-tag    { color: #569cd6; }
+          .xml-frame .xml-attr   { color: #9cdcfe; }
+          .xml-frame .xml-string { color: #ce9178; }
+          .xml-frame .xml-comment { color: #6a9955; font-style: italic; }
+          .xml-frame .xml-pi     { color: #c586c0; }
           .page {
             background: var(--paper);
             background-image:
@@ -264,7 +276,7 @@
                 <small>laoqida.xml（version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;）</small>
               </div>
               <div class="xml-frame">
-                <iframe src="laoqida.xml" title="TEI/XML ソース"></iframe>
+                <pre id="xml-source">読み込み中…</pre>
               </div>
             </div>
 
@@ -302,6 +314,41 @@
             ※ 満州文字の表示には Manchu/Mongolian 対応フォント（Noto Sans Mongolian 等）を Google Fonts から自動読込。SVG ベースなので環境差は比較的少ないですが、ネットワーク非接続環境では字形が変わることがあります。
           </div>
         </aside>
+        <script>
+          // laoqida.xml を fetch して、シンタックスハイライト付きで pre 要素に表示
+          (function () {
+            var pre = document.getElementById('xml-source');
+            if (!pre) return;
+            fetch('laoqida.xml', { cache: 'no-store' })
+              .then(function (r) { return r.text(); })
+              .then(function (raw) {
+                // 元 XML の &lt;, &gt;, &amp; をHTMLエンティティに変換
+                var esc = raw
+                  .replace(/&amp;/g, '&amp;amp;')
+                  .replace(/&lt;/g, '&amp;lt;')
+                  .replace(/&gt;/g, '&amp;gt;');
+                // 以降の正規表現は esc 内のエンティティ文字列 (&amp;lt; / &amp;gt;) にマッチ
+                // 置換側は実体の &lt;span&gt; ... &lt;/span&gt; (=実HTMLタグ) を挿入
+                // Processing instructions: &amp;lt;?...?&amp;gt;
+                esc = esc.replace(/(&amp;lt;\?[\s\S]*?\?&amp;gt;)/g,
+                  '&lt;span class="xml-pi"&gt;$1&lt;/span&gt;');
+                // Comments: &amp;lt;!--...--&amp;gt;
+                esc = esc.replace(/(&amp;lt;!--[\s\S]*?--&amp;gt;)/g,
+                  '&lt;span class="xml-comment"&gt;$1&lt;/span&gt;');
+                // Tags with attributes: &amp;lt;name attrs ...&amp;gt; / &amp;lt;/name&amp;gt; / &amp;lt;name/&amp;gt;
+                esc = esc.replace(/(&amp;lt;\/?)([\w:.-]+)((?:\s+[\w:.-]+\s*=\s*"[^"]*")*)\s*(\/?&amp;gt;)/g,
+                  function (_, open, name, attrs, close) {
+                    var styled = open + '&lt;span class="xml-tag"&gt;' + name + '&lt;/span&gt;';
+                    styled += attrs.replace(/(\s+)([\w:.-]+)(\s*=\s*)("[^"]*")/g,
+                      '$1&lt;span class="xml-attr"&gt;$2&lt;/span&gt;$3&lt;span class="xml-string"&gt;$4&lt;/span&gt;');
+                    styled += close;
+                    return styled;
+                  });
+                pre.innerHTML = esc;
+              })
+              .catch(function (e) { pre.textContent = 'XML の読み込みに失敗しました: ' + e; });
+          })();
+        </script>
       </body>
     </html>
   </xsl:template>
