@@ -1,9 +1,10 @@
 .DS_Store
 Thumbs.db
 
-# Editor
+# Editor / Tool
 .vscode/
 .idea/
+.claude/
 *.swp
 *~
 
