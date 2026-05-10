@@ -273,7 +273,7 @@
             <div class="panel xml-panel">
               <div class="panel-label">
                 TEI/XML ソース
-                <small>laoqida.xml（version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;）</small>
+                <small>laoqida.xml の &lt;body&gt; 要素のみ抜粋</small>
               </div>
               <div class="xml-frame">
                 <pre id="xml-source">読み込み中…</pre>
@@ -315,15 +315,20 @@
           </div>
         </aside>
         <script>
-          // laoqida.xml を fetch して、シンタックスハイライト付きで pre 要素に表示
+          // laoqida.xml を fetch して、&lt;body&gt; 要素のみをシンタックスハイライト付きで表示
           (function () {
             var pre = document.getElementById('xml-source');
             if (!pre) return;
             fetch('laoqida.xml', { cache: 'no-store' })
               .then(function (r) { return r.text(); })
               .then(function (raw) {
+                // DOMParser で XML を解析し、&lt;body&gt; 要素のみシリアライズ
+                var doc = new DOMParser().parseFromString(raw, 'application/xml');
+                var bodyEl = doc.getElementsByTagNameNS('http://www.tei-c.org/ns/1.0', 'body')[0]
+                          || doc.getElementsByTagName('body')[0];
+                var src = bodyEl ? new XMLSerializer().serializeToString(bodyEl) : raw;
                 // 元 XML の &lt;, &gt;, &amp; をHTMLエンティティに変換
-                var esc = raw
+                var esc = src
                   .replace(/&amp;/g, '&amp;amp;')
                   .replace(/&lt;/g, '&amp;lt;')
                   .replace(/&gt;/g, '&amp;gt;');
