@@ -34,13 +34,15 @@
             display: flex;
             flex-direction: row;
             gap: 1.4rem;
-            justify-content: center;
             align-items: flex-start;
             flex-wrap: nowrap;
-            width: max-content;
-            margin: 0 auto;
+            width: 100%;
+            max-width: none;
+            margin: 0;
           }
           .panel { display: flex; flex-direction: column; align-items: center; }
+          .panel.facsimile, .panel.recon { flex: 0 0 auto; }
+          .panel.xml-panel { flex: 1 1 auto; min-width: 360px; max-width: 100%; }
           .panel-label {
             color: #efe3c7;
             font-size: .82rem;
@@ -72,16 +74,16 @@
             border: 4px double var(--frame);
             box-shadow: 0 4px 14px rgba(0,0,0,.55);
             padding: 0;
-            width: 480px;
+            width: 100%;
             height: 720px;
             overflow: auto;
           }
           .xml-frame pre {
             margin: 0;
-            padding: .8rem 1rem;
+            padding: .9rem 1.1rem;
             font-family: "SF Mono", "Menlo", "Consolas", monospace;
-            font-size: .72rem;
-            line-height: 1.45;
+            font-size: .8rem;
+            line-height: 1.5;
             color: #d4d4d4;
             background: #1e1e1e;
             white-space: pre-wrap;
@@ -218,12 +220,12 @@
           }
           @media (max-width: 1700px) {
             .facsimile-frame img, .page, .xml-frame { height: 620px; }
-            .xml-frame { width: 420px; }
           }
           @media (max-width: 1300px) {
-            .compare { flex-direction: column; align-items: center; }
+            .compare { flex-direction: column; align-items: stretch; }
+            .panel.facsimile, .panel.recon { align-self: center; }
             .facsimile-frame img, .page, .xml-frame { height: 560px; }
-            .xml-frame { width: 480px; }
+            .panel.xml-panel { width: 100%; }
           }
         </style></head><body><header class="bar"><span>清語老乞大 卷之一　縦書き表示の再現（影印・TEI XML・HTML 並列）</span><span><a href="laoqida.xml">XML ソース</a></span></header><div class="stage"><div class="compare"><div class="panel facsimile"><div class="panel-label">
                 影印画像
