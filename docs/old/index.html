@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>清語老乞大 — 満州語パラレルコーパス（巻之一冒頭）</title>
+<style>
+          :root {
+            --bg: #fdfaf3;
+            --fg: #2b2b2b;
+            --muted: #6b6b6b;
+            --accent: #8a3324;
+            --rule: #d8cdb4;
+            --card: #ffffff;
+            --row-alt: #faf4e6;
+          }
+          * { box-sizing: border-box; }
+          body {
+            margin: 0;
+            font-family: "Hiragino Mincho ProN", "Yu Mincho", "Songti SC", "Noto Serif CJK JP", serif;
+            background: var(--bg);
+            color: var(--fg);
+            line-height: 1.7;
+          }
+          header.site {
+            background: linear-gradient(180deg, #f3eada 0%, #fdfaf3 100%);
+            border-bottom: 1px solid var(--rule);
+            padding: 2.4rem 1.2rem 1.6rem;
+            text-align: center;
+          }
+          header.site h1 {
+            margin: 0 0 .3rem;
+            font-size: 2rem;
+            color: var(--accent);
+            letter-spacing: .04em;
+          }
+          header.site .subtitle {
+            margin: 0;
+            color: var(--muted);
+            font-size: .95rem;
+          }
+          header.site .nav {
+            margin-top: .8rem;
+          }
+          header.site .nav a {
+            color: var(--accent);
+            font-weight: bold;
+            text-decoration: none;
+            border-bottom: 1px solid var(--accent);
+            padding-bottom: 1px;
+          }
+          main {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1.6rem 1.2rem 4rem;
+          }
+          section.meta {
+            background: var(--card);
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 2rem;
+            font-size: .9rem;
+          }
+          section.meta dt {
+            font-weight: bold;
+            color: var(--accent);
+            margin-top: .4rem;
+          }
+          section.meta dd { margin: 0 0 .4rem 0; }
+          section.meta .langs {
+            display: flex; flex-wrap: wrap; gap: .4rem;
+            margin: .3rem 0 0;
+            padding: 0;
+            list-style: none;
+          }
+          section.meta .langs li {
+            font-size: .78rem;
+            background: #f3eada;
+            border: 1px solid var(--rule);
+            border-radius: 3px;
+            padding: .1rem .5rem;
+          }
+          section.meta .langs code {
+            color: var(--accent);
+            margin-right: .3rem;
+          }
+          section.facsimile {
+            text-align: center;
+            margin: 1.6rem 0 2.4rem;
+          }
+          section.facsimile img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid var(--rule);
+            box-shadow: 0 2px 8px rgba(0,0,0,.08);
+          }
+          h2.section-head {
+            font-size: 1.4rem;
+            color: var(--accent);
+            border-bottom: 2px solid var(--rule);
+            padding-bottom: .3rem;
+            margin: 2rem 0 1rem;
+          }
+          /* Parallel-corpus table */
+          .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            background: var(--card);
+          }
+          table.parallel {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .92rem;
+          }
+          table.parallel thead th {
+            background: #f3eada;
+            border-bottom: 2px solid var(--accent);
+            padding: .55rem .7rem;
+            text-align: left;
+            font-size: .85rem;
+            color: var(--accent);
+            position: sticky;
+            top: 0;
+            z-index: 1;
+          }
+          table.parallel thead th small {
+            display: block;
+            color: var(--muted);
+            font-weight: normal;
+            font-size: .72rem;
+            margin-top: .2rem;
+          }
+          table.parallel tbody td,
+          table.parallel tbody th {
+            border-bottom: 1px solid var(--rule);
+            padding: .6rem .7rem;
+            vertical-align: top;
+          }
+          table.parallel tbody tr:nth-child(odd) td,
+          table.parallel tbody tr:nth-child(odd) th {
+            background: var(--row-alt);
+          }
+          table.parallel .row-id {
+            font-family: "SF Mono", Menlo, monospace;
+            color: var(--muted);
+            font-size: .78rem;
+            text-align: center;
+            background: transparent !important;
+          }
+          /* per-language cell styling */
+          .lang-mnc-Mong {
+            font-family: "Noto Sans Mongolian", "Mongolian Baiti", "Abyssinica SIL", serif;
+            font-size: 1.05rem;
+            color: var(--accent);
+          }
+          .lang-mnc-Latn {
+            font-family: "Iowan Old Style", "Charter", Georgia, serif;
+            font-style: italic;
+            color: var(--accent);
+            white-space: nowrap;
+          }
+          .lang-mnc-Kore,
+          .lang-ko {
+            font-family: "Noto Serif KR", "AppleSDGothicNeo-Regular", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+          }
+          .lang-mnc-Kore { color: #555; font-size: .9rem; }
+          .lang-zh-Hant {
+            font-family: "Songti SC", "STSong", "SimSun", "Noto Serif TC", serif;
+          }
+          .lang-ja { font-size: .92rem; }
+
+          /* Notes */
+          section.notes {
+            margin-top: 2.4rem;
+            padding: 1rem 1.2rem;
+            background: #f3eada;
+            border-radius: 6px;
+            font-size: .92rem;
+            color: #444;
+          }
+          section.notes p { margin: .4rem 0; }
+          section.notes .foreign { font-style: italic; color: var(--accent); }
+
+          /* StandOff alignment list */
+          section.alignment {
+            margin-top: 2rem;
+            font-size: .85rem;
+          }
+          section.alignment summary {
+            cursor: pointer;
+            color: var(--accent);
+            font-weight: bold;
+          }
+          section.alignment ol {
+            font-family: "SF Mono", Menlo, monospace;
+            font-size: .78rem;
+            background: #fff;
+            border: 1px solid var(--rule);
+            padding: .8rem 2rem;
+            border-radius: 4px;
+          }
+          section.alignment code { color: var(--accent); }
+
+          .pb {
+            display: inline-block;
+            font-size: .75rem;
+            color: var(--muted);
+            border: 1px solid var(--rule);
+            padding: 0 .35rem;
+            border-radius: 3px;
+            margin: .4rem 0;
+          }
+          footer.site {
+            text-align: center;
+            color: var(--muted);
+            font-size: .8rem;
+            padding: 1.4rem 1rem 0;
+            border-top: 1px solid var(--rule);
+            margin-top: 2.4rem;
+          }
+          footer.site a { color: var(--accent); text-decoration: none; }
+          footer.site a:hover { text-decoration: underline; }
+
+          @media (max-width: 720px) {
+            table.parallel { font-size: .8rem; }
+          }
+        </style>
+</head>
+<body>
+<header class="site"><h1>清語老乞大 對照本</h1>
+<p class="subtitle">Cing gisun-i Lao Kida — parallel corpus / 청어노걸대 (淸語老乞大) 병렬 말뭉치</p>
+<p class="nav"><a href="../index.html">→ 公開版（原本レイアウト復元）</a></p></header><main><section class="meta"><dl>
+<dt>底本</dt>
+<dd>朝鮮 (司譯院)　康熙〜乾隆年間</dd>
+<dt>解題</dt>
+<dd>朝鮮司訳院刊・満州語会話学習書。元代漢語学習書『老乞大』を満州語に翻訳し、ハングルで音注と訳文を施す。本ファイルは巻之一冒頭部の翻刻。</dd>
+<dt>符号化方針</dt>
+<dd><p>満州語は版面の縦書き満州文字（Unicode <code>U+1800</code>〜<code>U+18AF</code>）に加え、ローマ字（Möllendorff 式）でも記される。本ファイルでは満州文字、満州語ローマ字、満州語ハングル音注、中世韓国語訳、漢語底本、現代日本語訳の<em>6層パラレルコーパス</em>として符号化する。各文には共通の<code>@n</code>属性で揃えた識別子を付し、末尾の<code>&lt;standOff&gt;</code>/<code>&lt;linkGrp&gt;</code>で対応関係を明示する。</p></dd>
+<dt>収録言語</dt>
+<dd><ul class="langs">
+<li>
+<code>mnc-Mong</code>満州語（満州文字）</li>
+<li>
+<code>mnc-Latn</code>満州語（ローマ字翻字, Möllendorff）</li>
+<li>
+<code>mnc-Kore</code>満州語（ハングル音注）</li>
+<li>
+<code>ko</code>中世韓国語（ハングル）</li>
+<li>
+<code>zh-Hant</code>漢文（漢字）</li>
+<li>
+<code>ja</code>日本語</li>
+</ul></dd>
+<dt>ライセンス</dt>
+<dd>CC BY 4.0</dd>
+</dl></section><section class="facsimile"><h2 class="section-head">原本画像（巻之一・第一葉表）</h2>
+<img src="../laoqida.jpg" alt="清語老乞大 卷之一 第一葉表"></section><section><h2 class="section-head">パラレルコーパス</h2>
+<p>6言語版 ×
+        6文
+        のアラインメント。
+      </p>
+<div class="table-wrap"><table class="parallel">
+<thead><tr>
+<th class="row-id">#</th>
+<th lang="mnc-Mong">満州語（満州文字）<small><code>mnc-Mong</code></small>
+</th>
+<th lang="mnc-Latn">満州語（ローマ字翻字 / Möllendorff）<small><code>mnc-Latn</code></small>
+</th>
+<th lang="mnc-Kore">満州語（ハングル音注）<small><code>mnc-Kore</code></small>
+</th>
+<th lang="ko">中世韓国語訳<small><code>ko</code></small>
+</th>
+<th lang="zh-Hant">漢語底本（元代『老乞大』対応箇所）<small><code>zh-Hant</code></small>
+</th>
+<th lang="ja">日本語訳<small><code>ja</code></small>
+</th>
+</tr></thead>
+<tbody>
+<tr>
+<th class="row-id">s01</th>
+<td lang="mnc-Mong" class="lang-mnc-Mong">ᠠᠮᠪᠠ ᠠᡤᡝ ᠰᡳ ᠠᡳᠪᡳᠴᡳ ᠵᡳᡥᡝ</td>
+<td lang="mnc-Latn" class="lang-mnc-Latn">amba age, si aibici jihe?</td>
+<td lang="mnc-Kore" class="lang-mnc-Kore">암바 아거 시 애버치 지허</td>
+<td lang="ko" class="lang-ko">큰 형아 네 어디로셔 온다</td>
+<td lang="zh-Hant" class="lang-zh-Hant">大哥, 你從那裡來?</td>
+<td lang="ja" class="lang-ja">兄さん、どこから来られたのですか。</td>
+</tr>
+<tr>
+<th class="row-id">s02</th>
+<td lang="mnc-Mong" class="lang-mnc-Mong">ᠪᡳᠴᠣᠣᡥᡳᠶᠠᠨ ᠸᠠᠩ ᡤᡳᠩ ᠴᡳ ᠵᡳᡥᡝ</td>
+<td lang="mnc-Latn" class="lang-mnc-Latn">bi coohiyan wang ging ci jihe.</td>
+<td lang="mnc-Kore" class="lang-mnc-Kore">비챠오한 왕 깅 치 지허</td>
+<td lang="ko" class="lang-ko">내 朝鮮 王京으로셔 왓노라</td>
+<td lang="zh-Hant" class="lang-zh-Hant">我從朝鮮王京來.</td>
+<td lang="ja" class="lang-ja">私は朝鮮の王京から来ました。</td>
+</tr>
+<tr>
+<th class="row-id">s03</th>
+<td lang="mnc-Mong" class="lang-mnc-Mong">ᡨᡝᠠᠪᠰᡳ ᡤᡝᠨᡝᠮᠪᡳ</td>
+<td lang="mnc-Latn" class="lang-mnc-Latn">te absi genembi?</td>
+<td lang="mnc-Kore" class="lang-mnc-Kore">터압시 거넘비</td>
+<td lang="ko" class="lang-ko">이제 어듸로 가는다</td>
+<td lang="zh-Hant" class="lang-zh-Hant">如今往那裡去?</td>
+<td lang="ja" class="lang-ja">これからどちらへ行かれるのですか。</td>
+</tr>
+<tr>
+<th class="row-id">s04</th>
+<td lang="mnc-Mong" class="lang-mnc-Mong">ᠪᡳ ᡤᡝᠮᡠᠨ ᡥᡝᠴᡝᠨ ᡳ ᠪᠠᡵᡠᡤᡝᠨᡝᠮᠪᡳ</td>
+<td lang="mnc-Latn" class="lang-mnc-Latn">bi gemun hecen-i baru genembi.</td>
+<td lang="mnc-Kore" class="lang-mnc-Kore">비 거문 허쳔 이 바루거넘비</td>
+<td lang="ko" class="lang-ko">내 皇城으로向하여 가노라</td>
+<td lang="zh-Hant" class="lang-zh-Hant">我往皇城去.</td>
+<td lang="ja" class="lang-ja">私は皇城（北京）へ向かって行きます。</td>
+</tr>
+<tr>
+<th class="row-id">s05</th>
+<td lang="mnc-Mong" class="lang-mnc-Mong">ᠰᡳ ᠠᡨᠠᠩᡤᡳ ᠸᠠᠩ ᡤᡳᠩ ᠴᡳᠵᡠᡵᠠᡴᠠ</td>
+<td lang="mnc-Latn" class="lang-mnc-Latn">si atanggi wang ging ci juraka?</td>
+<td lang="mnc-Kore" class="lang-mnc-Kore">시 아탕기 왕 깅 치쥬라카</td>
+<td lang="ko" class="lang-ko">네 언제 王京에셔 낫노다</td>
+<td lang="zh-Hant" class="lang-zh-Hant">你幾時從王京起身?</td>
+<td lang="ja" class="lang-ja">あなたはいつ王京を発たれたのですか。</td>
+</tr>
+<tr>
+<th class="row-id">s06</th>
+<td lang="mnc-Mong" class="lang-mnc-Mong">ᠪᡳ ᡝᡵᡝ ᠪᡳᠶᠠᡳ ᡳᠴᡝ ᡩᡝ ᠵᡠᡵᠠᡴᠠ</td>
+<td lang="mnc-Latn" class="lang-mnc-Latn">bi ere biyai ice de juraka.</td>
+<td lang="mnc-Kore" class="lang-mnc-Kore">비 어러 뱌 이쳐 더 쥬라카</td>
+<td lang="ko" class="lang-ko">내 이 달 초하루에 떠나니라</td>
+<td lang="zh-Hant" class="lang-zh-Hant">我這月初一日起身.</td>
+<td lang="ja" class="lang-ja">私はこの月の朔日（一日）に出立しました。</td>
+</tr>
+</tbody>
+</table></div></section><section class="notes"><h2 class="section-head">解題</h2>
+<p><em>清語老乞大</em>（チョンオ・ノゴルデ）は朝鮮王朝の司訳院が編んだ満州語学習書である。元代の漢語会話書『老乞大』を満州語に翻訳し、各語の右側に小字でハングル音注、各文の下に中世韓国語訳を付す。本翻刻は<a href="#f1a">巻之一・第一葉表</a>の冒頭問答部分のみを収める。</p>
+<p>満州語のローマ字化は Möllendorff 式 (1892) を採用する。<span class="foreign" lang="mnc-Latn">coohiyan</span>「朝鮮」、<span class="foreign" lang="mnc-Latn">wang ging</span>「王京（漢城）」、<span class="foreign" lang="mnc-Latn">gemun hecen</span>「皇城（北京）」など、地名は意訳ではなく原語を保持する。</p></section><section class="alignment"><h2 class="section-head">アラインメント定義 (standOff)</h2>
+<p>本コーパスでは末尾の <code>&lt;standOff&gt;/&lt;linkGrp&gt;</code> で各文を相互にリンクしている。</p>
+<details><summary>リンク一覧を表示</summary><ol>
+<li><code>#msc-s01 #mnc-s01 #mhk-s01 #kor-s01 #zho-s01 #jpn-s01</code></li>
+<li><code>#msc-s02 #mnc-s02 #mhk-s02 #kor-s02 #zho-s02 #jpn-s02</code></li>
+<li><code>#msc-s03 #mnc-s03 #mhk-s03 #kor-s03 #zho-s03 #jpn-s03</code></li>
+<li><code>#msc-s04 #mnc-s04 #mhk-s04 #kor-s04 #zho-s04 #jpn-s04</code></li>
+<li><code>#msc-s05 #mnc-s05 #mhk-s05 #kor-s05 #zho-s05 #jpn-s05</code></li>
+<li><code>#msc-s06 #mnc-s06 #mhk-s06 #kor-s06 #zho-s06 #jpn-s06</code></li>
+</ol></details></section></main><footer class="site"><p>
+            TEI/XML 翻刻：Nakamura ／
+            <a href="laoqida.xml">XML</a> ／
+            <a href="laoqida.xsl">XSLT</a> ／
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></footer>
+</body>
+</html>

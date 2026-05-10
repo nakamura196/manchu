@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="laoqida-parallel" xml:lang="mnc">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title xml:lang="mnc-Latn">Cing gisun-i Lao Kida — parallel corpus</title>
+        <title xml:lang="zh-Hant">清語老乞大 對照本</title>
+        <title xml:lang="ko">청어노걸대 (淸語老乞大) 병렬 말뭉치</title>
+        <title xml:lang="ja">清語老乞大 — 満州語パラレルコーパス（巻之一冒頭）</title>
+        <respStmt>
+          <resp xml:lang="ja">TEI 符号化</resp>
+          <name>Nakamura</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <publisher xml:lang="ja">作業中（GitHub Pages 公開予定）</publisher>
+        <date when="2026-05-09"/>
+        <availability status="free">
+          <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</licence>
+        </availability>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>
+          <title xml:lang="zh-Hant">清語老乞大</title>
+          <title xml:lang="mnc-Latn">Cing gisun-i Lao Kida</title>
+          <pubPlace xml:lang="ko">朝鮮 (司譯院)</pubPlace>
+          <date notBefore="1703" notAfter="1765">康熙〜乾隆年間</date>
+          <note xml:lang="ja">朝鮮司訳院刊・満州語会話学習書。元代漢語学習書『老乞大』を満州語に翻訳し、ハングルで音注と訳文を施す。本ファイルは巻之一冒頭部の翻刻。</note>
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <projectDesc>
+        <p xml:lang="ja">満州語は版面の縦書き満州文字（Unicode <code>U+1800</code>〜<code>U+18AF</code>）に加え、ローマ字（Möllendorff 式）でも記される。本ファイルでは満州文字、満州語ローマ字、満州語ハングル音注、中世韓国語訳、漢語底本、現代日本語訳の<term>6層パラレルコーパス</term>として符号化する。各文には共通の<att>n</att>属性で揃えた識別子を付し、末尾の<gi>standOff</gi>/<gi>linkGrp</gi>で対応関係を明示する。</p>
+      </projectDesc>
+      <editorialDecl>
+        <normalization>
+          <p xml:lang="ja">満州語ローマ字翻字は Möllendorff 式 (1892) に従う。ハングル音注・訳文は版面どおり。漢語底本は元代『老乞大』に依拠した参考読み。</p>
+        </normalization>
+      </editorialDecl>
+    </encodingDesc>
+    <profileDesc>
+      <langUsage>
+        <language ident="mnc-Mong">満州語（満州文字）</language>
+        <language ident="mnc-Latn">満州語（ローマ字翻字, Möllendorff）</language>
+        <language ident="mnc-Kore">満州語（ハングル音注）</language>
+        <language ident="ko">中世韓国語（ハングル）</language>
+        <language ident="zh-Hant">漢文（漢字）</language>
+        <language ident="ja">日本語</language>
+      </langUsage>
+    </profileDesc>
+  </teiHeader>
+
+  <facsimile>
+    <surface xml:id="f1a">
+      <graphic url="laoqida.jpg" width="1320px" height="1820px"/>
+    </surface>
+  </facsimile>
+
+  <text type="parallel-corpus">
+    <body>
+      <head xml:lang="zh-Hant">清語老乞大 卷之一</head>
+      <pb n="1a" facs="#f1a"/>
+
+      <group>
+        <!-- Layer 1: Manchu script (Unicode) -->
+        <text xml:lang="mnc-Mong" type="version" n="manchu-script">
+          <body>
+            <head xml:lang="ja">満州語（満州文字）</head>
+            <div type="dialogue">
+              <s xml:id="msc-s01" n="s01">ᠠᠮᠪᠠ ᠠᡤᡝ ᠰᡳ ᠠᡳᠪᡳᠴᡳ ᠵᡳᡥᡝ</s>
+              <s xml:id="msc-s02" n="s02">ᠪᡳ<lb/>ᠴᠣᠣᡥᡳᠶᠠᠨ ᠸᠠᠩ ᡤᡳᠩ ᠴᡳ ᠵᡳᡥᡝ</s>
+              <s xml:id="msc-s03" n="s03">ᡨᡝ<lb/>ᠠᠪᠰᡳ ᡤᡝᠨᡝᠮᠪᡳ</s>
+              <s xml:id="msc-s04" n="s04">ᠪᡳ ᡤᡝᠮᡠᠨ ᡥᡝᠴᡝᠨ ᡳ ᠪᠠᡵᡠ<lb/>ᡤᡝᠨᡝᠮᠪᡳ</s>
+              <s xml:id="msc-s05" n="s05">ᠰᡳ ᠠᡨᠠᠩᡤᡳ ᠸᠠᠩ ᡤᡳᠩ ᠴᡳ<lb/>ᠵᡠᡵᠠᡴᠠ</s>
+              <!-- s06 は本葉に独立列を持たず、全文が前列(s05列)末尾の carryover -->
+              <s xml:id="msc-s06" n="s06" rend="carryover-only">ᠪᡳ ᡝᡵᡝ ᠪᡳᠶᠠᡳ ᡳᠴᡝ ᡩᡝ ᠵᡠᡵᠠᡴᠠ</s>
+            </div>
+          </body>
+        </text>
+
+        <!-- Layer 2: Manchu in Möllendorff romanization -->
+        <text xml:lang="mnc-Latn" type="version" n="manchu-roman">
+          <body>
+            <head xml:lang="ja">満州語（ローマ字翻字 / Möllendorff）</head>
+            <div type="dialogue">
+              <s xml:id="mnc-s01" n="s01">amba age, si aibici jihe?</s>
+              <s xml:id="mnc-s02" n="s02">bi coohiyan wang ging ci jihe.</s>
+              <s xml:id="mnc-s03" n="s03">te absi genembi?</s>
+              <s xml:id="mnc-s04" n="s04">bi gemun hecen-i baru genembi.</s>
+              <s xml:id="mnc-s05" n="s05">si atanggi wang ging ci juraka?</s>
+              <s xml:id="mnc-s06" n="s06">bi ere biyai ice de juraka.</s>
+            </div>
+          </body>
+        </text>
+
+        <!-- Layer 3: Manchu in Hangul phonetic transliteration (as printed) -->
+        <text xml:lang="mnc-Kore" type="version" n="manchu-hangul">
+          <body>
+            <head xml:lang="ja">満州語（ハングル音注）</head>
+            <div type="dialogue">
+              <s xml:id="mhk-s01" n="s01">암바 아거 시 애버치 지허</s>
+              <s xml:id="mhk-s02" n="s02">비<lb/>챠오한 왕 깅 치 지허</s>
+              <s xml:id="mhk-s03" n="s03">터<lb/>압시 거넘비</s>
+              <s xml:id="mhk-s04" n="s04">비 거문 허쳔 이 바루<lb/>거넘비</s>
+              <s xml:id="mhk-s05" n="s05">시 아탕기 왕 깅 치<lb/>쥬라카</s>
+              <s xml:id="mhk-s06" n="s06" rend="carryover-only">비 어러 뱌 이쳐 더 쥬라카</s>
+            </div>
+          </body>
+        </text>
+
+        <!-- Layer 4: Middle Korean translation (as printed) -->
+        <text xml:lang="ko" type="version" n="korean-translation">
+          <body>
+            <head xml:lang="ja">中世韓国語訳</head>
+            <div type="dialogue">
+              <!-- 諺解は版面どおり <lb/> で割書の2行を区切る -->
+              <s xml:id="kor-s01" n="s01">큰 형아 네 어<lb/>디로셔 온다</s>
+              <s xml:id="kor-s02" n="s02">내 朝鮮 王京으<lb/>로셔 왓노라</s>
+              <s xml:id="kor-s03" n="s03">이제 어듸<lb/>로 가는다</s>
+              <s xml:id="kor-s04" n="s04">내 皇城으로<lb/>向하여 가노라</s>
+              <s xml:id="kor-s05" n="s05">네 언제 王京<lb/>에셔 낫노다</s>
+              <!-- s06 の諺解は本葉に印刷されておらず、次葉に続く -->
+              <s xml:id="kor-s06" n="s06" rend="continues-next-folio">내 이 달 초하루에 떠나니라</s>
+            </div>
+          </body>
+        </text>
+
+        <!-- Layer 5: Chinese (Yuan-era Laoqida reference) -->
+        <text xml:lang="zh-Hant" type="version" n="chinese-reference">
+          <body>
+            <head xml:lang="ja">漢語底本（元代『老乞大』対応箇所）</head>
+            <div type="dialogue">
+              <s xml:id="zho-s01" n="s01">大哥, 你從那裡來?</s>
+              <s xml:id="zho-s02" n="s02">我從朝鮮王京來.</s>
+              <s xml:id="zho-s03" n="s03">如今往那裡去?</s>
+              <s xml:id="zho-s04" n="s04">我往皇城去.</s>
+              <s xml:id="zho-s05" n="s05">你幾時從王京起身?</s>
+              <s xml:id="zho-s06" n="s06">我這月初一日起身.</s>
+            </div>
+          </body>
+        </text>
+
+        <!-- Layer 6: Modern Japanese gloss -->
+        <text xml:lang="ja" type="version" n="japanese-gloss">
+          <body>
+            <head xml:lang="ja">日本語訳</head>
+            <div type="dialogue">
+              <s xml:id="jpn-s01" n="s01">兄さん、どこから来られたのですか。</s>
+              <s xml:id="jpn-s02" n="s02">私は朝鮮の王京から来ました。</s>
+              <s xml:id="jpn-s03" n="s03">これからどちらへ行かれるのですか。</s>
+              <s xml:id="jpn-s04" n="s04">私は皇城（北京）へ向かって行きます。</s>
+              <s xml:id="jpn-s05" n="s05">あなたはいつ王京を発たれたのですか。</s>
+              <s xml:id="jpn-s06" n="s06">私はこの月の朔日（一日）に出立しました。</s>
+            </div>
+          </body>
+        </text>
+      </group>
+
+      <div type="notes">
+        <head xml:lang="ja">解題</head>
+        <p xml:lang="ja"><title>清語老乞大</title>（チョンオ・ノゴルデ）は朝鮮王朝の司訳院が編んだ満州語学習書である。元代の漢語会話書『老乞大』を満州語に翻訳し、各語の右側に小字でハングル音注、各文の下に中世韓国語訳を付す。本翻刻は<ref target="#f1a">巻之一・第一葉表</ref>の冒頭問答部分のみを収める。</p>
+        <p xml:lang="ja">満州語のローマ字化は Möllendorff 式 (1892) を採用する。<foreign xml:lang="mnc-Latn">coohiyan</foreign>「朝鮮」、<foreign xml:lang="mnc-Latn">wang ging</foreign>「王京（漢城）」、<foreign xml:lang="mnc-Latn">gemun hecen</foreign>「皇城（北京）」など、地名は意訳ではなく原語を保持する。</p>
+      </div>
+    </body>
+  </text>
+
+  <standOff>
+    <linkGrp type="alignment" domains="#laoqida-parallel">
+      <link type="parallel-sentence" target="#msc-s01 #mnc-s01 #mhk-s01 #kor-s01 #zho-s01 #jpn-s01"/>
+      <link type="parallel-sentence" target="#msc-s02 #mnc-s02 #mhk-s02 #kor-s02 #zho-s02 #jpn-s02"/>
+      <link type="parallel-sentence" target="#msc-s03 #mnc-s03 #mhk-s03 #kor-s03 #zho-s03 #jpn-s03"/>
+      <link type="parallel-sentence" target="#msc-s04 #mnc-s04 #mhk-s04 #kor-s04 #zho-s04 #jpn-s04"/>
+      <link type="parallel-sentence" target="#msc-s05 #mnc-s05 #mhk-s05 #kor-s05 #zho-s05 #jpn-s05"/>
+      <link type="parallel-sentence" target="#msc-s06 #mnc-s06 #mhk-s06 #kor-s06 #zho-s06 #jpn-s06"/>
+    </linkGrp>
+  </standOff>
+</TEI>
