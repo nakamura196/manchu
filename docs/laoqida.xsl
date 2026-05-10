@@ -17,7 +17,27 @@
       <head>
         <meta charset="UTF-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <title>清語老乞大 — 原本レイアウト</title>
+        <title>清語老乞大 卷之一 — TEI/XSLT による満州文字版面の再現</title>
+        <meta name="description" content="朝鮮司譯院刊『清語老乞大』巻之一・第一葉表を題材に、TEI/XML 符号化と XSLT による縦書き版面（満州文字＋ハングル音注＋諺解の割書）の再現を行った学術用デモ。影印・TEI XML・HTML 再現の3列並列で対比できます。"/>
+        <meta name="author" content="Satoru Nakamura"/>
+
+        <!-- Open Graph -->
+        <meta property="og:title" content="清語老乞大 卷之一 — TEI/XSLT による満州文字版面の再現"/>
+        <meta property="og:description" content="朝鮮司譯院刊『清語老乞大』巻之一・第一葉表の TEI/XML 符号化と XSLT による縦書き版面の再現。影印・TEI XML・HTML 再現の3列並列。"/>
+        <meta property="og:type" content="website"/>
+        <meta property="og:url" content="https://manchu.vercel.app/"/>
+        <meta property="og:image" content="https://manchu.vercel.app/og.png"/>
+        <meta property="og:image:width" content="1200"/>
+        <meta property="og:image:height" content="630"/>
+        <meta property="og:locale" content="ja_JP"/>
+        <meta property="og:site_name" content="清語老乞大 — 縦書き再現"/>
+
+        <!-- Twitter Card -->
+        <meta name="twitter:card" content="summary_large_image"/>
+        <meta name="twitter:title" content="清語老乞大 卷之一 — TEI/XSLT による満州文字版面の再現"/>
+        <meta name="twitter:description" content="朝鮮司譯院刊『清語老乞大』巻之一・第一葉表の TEI/XML 符号化と XSLT による縦書き版面の再現。"/>
+        <meta name="twitter:image" content="https://manchu.vercel.app/og.png"/>
+
         <link rel="preconnect" href="https://fonts.googleapis.com"/>
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
         <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mongolian&amp;family=Noto+Serif+KR:wght@400;700&amp;display=swap" rel="stylesheet"/>
