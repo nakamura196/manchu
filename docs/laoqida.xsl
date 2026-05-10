@@ -271,17 +271,6 @@
               </div>
             </div>
 
-            <!-- TEI/XML ソース -->
-            <div class="panel xml-panel">
-              <div class="panel-label">
-                TEI/XML ソース
-                <small>laoqida.xml の &lt;body&gt; 要素のみ抜粋</small>
-              </div>
-              <div class="xml-frame">
-                <pre id="xml-source">読み込み中…</pre>
-              </div>
-            </div>
-
             <!-- HTML 再現 -->
             <div class="panel recon">
               <div class="panel-label">
@@ -298,6 +287,17 @@
                 <xsl:apply-templates select="$all-cbs" mode="column"/>
               </div>
             </div>
+
+            <!-- TEI/XML ソース（最右・伸縮） -->
+            <div class="panel xml-panel">
+              <div class="panel-label">
+                TEI/XML ソース
+                <small>laoqida.xml の &lt;body&gt; 要素のみ抜粋</small>
+              </div>
+              <div class="xml-frame">
+                <pre id="xml-source">読み込み中…</pre>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -309,7 +309,7 @@
             <dt>満州文字右の小字</dt><dd>ハングルによる満州語の音注。<code>&lt;w&gt;</code>内の<code>&lt;note place="right"&gt;</code>で符号化。</dd>
             <dt>本文下の2行小字</dt><dd>中世韓国語訳の割書。<code>&lt;note type="warigaki"&gt;</code>内の<code>&lt;lb/&gt;</code>で2行に分割。</dd>
             <dt>列の境界</dt><dd>影印の物理的な改列を <code>&lt;cb/&gt;</code> でマークアップ。文の途中で改列されることを構造的に表現。</dd>
-            <dt>3列並列表示</dt><dd>左から、影印画像／TEI XML 原文／XSLT による HTML 再現。同じ内容が3形態で対比できます。</dd>
+            <dt>3列並列表示</dt><dd>左から、影印画像／XSLT による HTML 再現／TEI XML 原文（最右で残り幅を全部使用）。同じ内容が3形態で対比できます。</dd>
           </dl>
           <div class="font-warn">
             ※ 影印画像が原本そのものか写本・翻刻かは確認していません。本ページは TEI 符号化と XSLT による縦書きレイアウトの再現を目的とした学術用デモです。<br/>
