@@ -307,7 +307,7 @@
             <div class="panel recon">
               <div class="panel-label">
                 HTML 再現（XSLT 出力）
-                <small>満州文字（SVG縦書き）＋ハングル音注＋諺解（割書）</small>
+                <small>満州文字（CSS writing-mode 縦書き）＋ハングル音注＋諺解（割書）</small>
               </div>
               <div class="page">
                 <!-- 題簽列：&lt;head&gt; 由来 -->
@@ -337,7 +337,7 @@
           <h2>版面の読み方</h2>
           <dl>
             <dt>読む方向</dt><dd>題簽（左端）の右隣から始まり、左→右に列が進む。各列は上→下。</dd>
-            <dt>太字の縦列</dt><dd>満州文字（Mongolian script 派生）。SVG で描画。</dd>
+            <dt>太字の縦列</dt><dd>満州文字（Mongolian script 派生）。CSS の writing-mode で縦書き描画。</dd>
             <dt>満州文字右の小字</dt><dd>ハングルによる満州語の音注。<code>&lt;w&gt;</code>内の<code>&lt;note place="right"&gt;</code>で符号化。</dd>
             <dt>本文下の2行小字</dt><dd>中世韓国語訳の割書。<code>&lt;note type="warigaki"&gt;</code>内の<code>&lt;lb/&gt;</code>で2行に分割。</dd>
             <dt>列の境界</dt><dd>影印の物理的な改列を <code>&lt;cb/&gt;</code> でマークアップ。文の途中で改列されることを構造的に表現。</dd>
@@ -345,7 +345,7 @@
           </dl>
           <div class="font-warn">
             ※ 影印画像が原本そのものか写本・翻刻かは確認していません。本ページは TEI 符号化と XSLT による縦書きレイアウトの再現を目的とした学術用デモです。<br/>
-            ※ 満州文字の表示には Manchu/Mongolian 対応フォント（Noto Sans Mongolian 等）を Google Fonts から自動読込。SVG ベースなので環境差は比較的少ないですが、ネットワーク非接続環境では字形が変わることがあります。
+            ※ 満州文字の表示には Manchu/Mongolian 対応フォント（Noto Sans Mongolian 等）を Google Fonts から自動読込し、CSS の <code>writing-mode: vertical-lr; text-orientation: mixed</code> で縦書きしています。ネットワーク非接続環境では字形が変わることがあります。iOS Safari は 17.4 以降で Mongolian の上下方向を正しく描画します。
           </div>
         </aside>
         <script>
