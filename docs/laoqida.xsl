@@ -194,9 +194,21 @@
             align-items: stretch;
             gap: .08rem;
           }
-          .m-svg {
-            display: block;
+          .m-text {
+            writing-mode: vertical-lr;
+            -webkit-writing-mode: vertical-lr;
+            text-orientation: mixed;
+            -webkit-text-orientation: mixed;
+            font-family: "Noto Sans Mongolian", "Mongolian Baiti", serif;
+            font-size: 22px;
+            line-height: 1.05;
+            letter-spacing: 0;
+            color: var(--ink);
+            white-space: nowrap;
             flex: none;
+            display: inline-block;
+            min-width: 1.6em;
+            text-align: start;
           }
           .m-pron {
             writing-mode: vertical-lr;
@@ -405,22 +417,12 @@
     </div>
   </xsl:template>
 
-  <!-- <w>: 満州文字 (SVG縦書き) + 音注ハングル -->
+  <!-- <w>: 満州文字 (HTML/CSS writing-mode 縦書き) + 音注ハングル -->
   <xsl:template match="tei:w" mode="content">
     <xsl:variable name="m-text" select="normalize-space(text()[normalize-space()][1])"/>
     <xsl:variable name="phon" select="tei:note[@type='phon']"/>
-    <xsl:variable name="len" select="string-length($m-text)"/>
-    <xsl:variable name="height" select="$len * 16 + 6"/>
     <span class="word">
-      <svg xmlns="http://www.w3.org/2000/svg"
-           class="m-svg"
-           width="32" height="{$height}"
-           viewBox="0 0 32 {$height}">
-        <text x="16" y="20"
-              style="writing-mode: vertical-lr; text-anchor: middle; font-family: 'Noto Sans Mongolian', 'Mongolian Baiti', serif; font-size: 22px;">
-          <xsl:value-of select="$m-text"/>
-        </text>
-      </svg>
+      <span class="m-text" lang="mnc-Mong"><xsl:value-of select="$m-text"/></span>
       <span class="m-pron"><xsl:value-of select="normalize-space($phon)"/></span>
     </span>
   </xsl:template>
